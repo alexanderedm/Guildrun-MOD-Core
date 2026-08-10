@@ -4,13 +4,14 @@
     <TargetFramework>net6.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
+    <NoWarn>CS8632;CS8600;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <RootNamespace>GuildrunMODTools</RootNamespace>
-    <AssemblyName>Guildrun.MOD.Tools</AssemblyName>
+    <RootNamespace>GuildrunMODCore</RootNamespace>
+    <AssemblyName>Guildrun.MOD.Core</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <OutputPath>build\plugins\Guildrun.Modules\</OutputPath>
-    <Description>Guildrun Demo 工作台模組 - 除錯控制台與測試工具</Description>
+    <OutputPath>build\plugins\Guildrun.MOD.Core\</OutputPath>
+    <Description>Guildrun Demo MOD 框架核心 - 模組載入器與共用 API</Description>
     <Version>0.1.0</Version>
     <Authors>edmun</Authors>
   </PropertyGroup>
@@ -40,8 +41,24 @@
       <HintPath>D:\steam\steamapps\common\Guildrun Demo\BepInEx\core\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="Guildrun.MOD.Core">
-      <HintPath>..\Guildrun-MOD-Core\build\plugins\Guildrun.MOD.Core\Guildrun.MOD.Core.dll</HintPath>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>D:\steam\steamapps\common\Guildrun Demo\BepInEx\interop\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>D:\steam\steamapps\common\Guildrun Demo\BepInEx\interop\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>D:\steam\steamapps\common\Guildrun Demo\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>D:\steam\steamapps\common\Guildrun Demo\BepInEx\interop\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>D:\steam\steamapps\common\Guildrun Demo\BepInEx\interop\UnityEngine.InputLegacyModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

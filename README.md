@@ -1,51 +1,72 @@
-# Guildrun MOD - Tools
+# Guildrun MOD Core
 
-Guildrun Demo 的工作台模組,提供除錯控制台與測試工具。
+Guildrun Demo 玩家自製 MOD 框架的核心模組。
 
 ## 功能
 
-- 🎮 **遊戲內控制台**:按 F1 開啟命令列
-- 📊 **FPS 顯示**:即時監控效能
-- 🎯 **測試命令**:15 個實用命令
-- 🔌 **基於 Core**:使用 Guildrun-MOD-Core 提供的模組 API
+- 🧩 **模組載入器**:自動載入 `BepInEx/plugins/Guildrun.Modules/` 資料夾內所有 .dll
+- 🔌 **共用 API**:提供 `IModule` 介面與 `ModuleBase` 基礎類別
+- 📋 **生命週期管理**:統一管理模組 Init / Update / OnGUI / Dispose
 
-## 系統需求
+## 模組架構
 
-- Guildrun Demo (Steam)
-- [BepInEx 6 IL2CPP](https://builds.bepinex.dev/projects/bepinex_be)
-- [Guildrun-MOD-Core](https://github.com/alexanderedm/Guildrun-MOD-Core) ← 必須先裝
+```
+Guildrun Demo/
+└── BepInEx/
+    ├── plugins/
+    │   ├── Guildrun.MOD.Core.dll    ← 本核心(必須)
+    │   └── Guildrun.Modules/         ← 其他模組放這
+    │       ├── Guildrun.MOD.TraditionalChinese.dll
+    │       ├── Guildrun.MOD.Tools.dll
+    │       └── Your.Module.dll
+    └── core/
+        └── ...BepInEx 核心 DLL
+```
 
 ## 安裝
 
-1. 確認已安裝 Core 模組
-2. 下載 `build/plugins/Guildrun.Modules/Guildrun.MOD.Tools.dll`
-3. 放到 `Guildrun Demo/BepInEx/plugins/Guildrun.Modules/`
-4. 啟動遊戲,按 **F1** 開啟控制台
+1. 安裝 [BepInEx 6 IL2CPP](https://builds.bepinex.dev/projects/bepinex_be) 到 `Guildrun Demo/` 根目錄
+2. 下載本倉庫 `build/plugins/Guildrun.MOD.Core.dll`
+3. 放到 `Guildrun Demo/BepInEx/plugins/Guildrun.MOD.Core.dll`
+4. 啟動遊戲,看到 `=== Guildrun MOD Core 已載入 ===` 表示成功
 
-## 命令速查
+## 開發模組
 
-| 命令 | 別名 | 說明 |
-|---|---|---|
-| `help` | `h` | 顯示所有命令 |
-| `clear` | `cls` | 清除輸出 |
-| `version` | - | 顯示 MOD 與遊戲版本 |
-| `fps` | - | 切換 FPS 顯示 |
-| `info` | - | 顯示遊戲資訊 |
-| `difficulty <1-8>` | `diff` | 設定難度 |
-| `gold <amount>` | - | 設定金幣 |
-| `hp <amount>` | - | 設定 HP |
-| `stage` | - | 顯示當前章節 |
-| `event <id>` | - | 触发事件 |
-| `exit` | `quit` | 關閉控制台 |
+實作 `IModule`:
 
-熱鍵:
-- **F1**: 開啟/關閉控制台
-- **↑ / ↓**: 瀏覽歷史記錄
-- **Enter**: 執行命令
+```csharp
+using GuildrunMODCore;
+using BepInEx.Logging;
 
-## 開源
+public class MyModule : ModuleBase
+{
+    public override string Name => "My Module";
+    public override string Version => "0.1.0";
+    public override string Description => "我的第一個模組";
 
-歡迎貢獻!如需新增命令,編輯 `ToolsModule.cs` 中的 `RegisterCommands()` 與 `ExecuteCommand()`。
+    protected override void OnInitialize()
+    {
+        Log("初始化完成");
+    }
+
+    public override void OnUpdate()
+    {
+        // 每幀呼叫
+    }
+
+    public override void OnGUI()
+    {
+        // 渲染 UI
+    }
+}
+```
+
+編譯時引用 `Guildrun.MOD.Core.dll`,然後把產出物放到 `Guildrun.Modules/` 資料夾即可。
+
+## 模組清單
+
+- [Guildrun-MOD-TraditionalChinese](https://github.com/alexanderedm/Guildrun-MOD-TraditionalChinese) - 繁體中文化補強
+- [Guildrun-MOD-Tools](https://github.com/alexanderedm/Guildrun-MOD-Tools) - 除錯控制台工具
 
 ## 授權
 
