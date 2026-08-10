@@ -65,8 +65,14 @@ public class MyModule : ModuleBase
 
 ## 模組清單
 
-- [Guildrun-MOD-TraditionalChinese](https://github.com/alexanderedm/Guildrun-MOD-TraditionalChinese) - 繁體中文化補強
-- [Guildrun-MOD-Tools](https://github.com/alexanderedm/Guildrun-MOD-Tools) - 除錯控制台工具
+Guildrun Demo 玩家自製 MOD 生態系:
+
+| 倉庫 | 用途 | 必需 |
+|---|---|---|
+| [Guildrun-MOD-Core](https://github.com/alexanderedm/Guildrun-MOD-Core) ← 本倉庫 | 模組核心 | ✅ |
+| [Guildrun-MOD-TraditionalChinese](https://github.com/alexanderedm/Guildrun-MOD-TraditionalChinese) | 繁體中文化補強 | 選用 |
+| [Guildrun-MOD-Tools](https://github.com/alexanderedm/Guildrun-MOD-Tools) | 遊戲內控制台 + 一鍵動作 | 選用 |
+| [Guildrun-SaveEditor](https://github.com/alexanderedm/Guildrun-SaveEditor) | **Python 存檔編輯器**(已可用!) | 獨立工具 |
 
 ## 授權
 
